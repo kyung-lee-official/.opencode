@@ -156,6 +156,13 @@ labels.
   - file when helpful; Excel **exact header** + target field.
 - **Gloss once:** e.g. "display name (`User.displayName`)"; do not replace
   stored literals with English glosses in mapping tables.
+- **Say it once:** state each fact in one place, where the reader needs it. Do
+  not repeat the same claim in an introduction, a table, and the notes below
+  it; reference the first statement instead of restating it.
+- **Succinct, organized, complete:** group related rules, cut redundancy, and
+  keep every detail a reader needs to act.
+- **Examples are exempt:** a concrete command, payload, or sample value may
+  illustrate a rule already stated when it helps the reader apply it.
 - **Mermaid in `README.md`:** every flowchart block MUST start with
   `theme: neo-dark` (see existing READMEs).
 
@@ -189,9 +196,9 @@ Get-ChildItem -Recurse *.md | ForEach-Object {
 }
 ```
 
-| Bulk edits                                                | Avoid                                                                       |
-| --------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `git mv` + targeted `edit` or one UTF-8-safe script     | PowerShell loops over `*.md` without UTF-8; `sed`/redirects assuming locale |
+| Bulk edits                                          | Avoid                                                                       |
+| --------------------------------------------------- | --------------------------------------------------------------------------- |
+| `git mv` + targeted `edit` or one UTF-8-safe script | PowerShell loops over `*.md` without UTF-8; `sed`/redirects assuming locale |
 
 After editing files with non-ASCII literals, spot-check:
 `rg '\?\?\?' <edited-path>`. If `???` appears, restore from git and re-apply
