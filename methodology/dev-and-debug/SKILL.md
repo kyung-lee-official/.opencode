@@ -1,6 +1,6 @@
 ---
 name: dev-and-debug
-description: Use when running scripts, debugging, or hitting local services on Windows — picks the toolchain by stack (bun/moon/cargo), uses `curl.exe --max-time` instead of `Invoke-WebRequest`, `memurai-cli` for local Redis, and read-only DB access via `DATABASE_URL`.
+description: Use when running scripts, debugging, hitting local services on Windows, or editing `.env*.example` files — picks the stack toolchain, uses `curl.exe --max-time`, `memurai-cli` for Redis, read-only DB via `DATABASE_URL`, and keeps local env files in sync.
 ---
 
 # Dev and debug (Windows)
@@ -71,6 +71,13 @@ If repo docs or scripts say `redis-cli`, run the same command with
   - TypeScript: `bun --env-file=.env run scripts/your-script.ts`
   - Rust: rely on process env, or load `.env` via the app (`dotenvy`) / shell
     before `cargo` / `moon`.
+
+## Environment files
+
+When editing `.env.example` or `.env.local.example`, mirror the same shape in the
+actual env file (`.env` / `.env.local`) when it exists: key order, sections,
+comments, and commented optional keys. Preserve existing values; do not replace
+them with placeholders.
 
 ## Temporary debug scripts
 
